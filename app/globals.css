@@ -278,6 +278,75 @@ p {
     mask-image: linear-gradient(100deg, rgb(0 0 0 / 0.12) 35%, #000 85%);
   }
 
+  /*
+   * Imagem em duas cores do tema (components/ui/MatrixImage.tsx). No escuro, o
+   * branco vira verde e o preto fica; no claro, o preto vira azul e o branco fica.
+   */
+  .matrix-img {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: var(--accent);
+  }
+
+  .matrix-img-tone {
+    filter: grayscale(1) contrast(1.15);
+    mix-blend-mode: multiply;
+  }
+
+  .matrix-img-bright .matrix-img-tone {
+    filter: grayscale(1) invert(1) contrast(1.15);
+  }
+
+  .matrix-img-rain {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    font-family: var(--font-mono);
+    opacity: 0.35;
+    mix-blend-mode: screen;
+    mask-image: linear-gradient(to left, #000, transparent 70%);
+    pointer-events: none;
+  }
+
+  .matrix-img::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(transparent 0 2px, rgb(0 0 0 / 0.22) 2px 3px);
+    pointer-events: none;
+  }
+
+  [data-theme="light"] .matrix-img-tone,
+  [data-theme="light"] .matrix-img-bright .matrix-img-tone {
+    filter: grayscale(1);
+    mix-blend-mode: screen;
+  }
+
+  [data-theme="light"] .matrix-img-rain {
+    opacity: 0.2;
+    mix-blend-mode: multiply;
+  }
+
+  [data-theme="light"] .matrix-img::after {
+    background: repeating-linear-gradient(transparent 0 2px, rgb(255 255 255 / 0.2) 2px 3px);
+  }
+
+  .matrix-img-original {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    height: 100%;
+    clip-path: inset(0 0 100%);
+  }
+
+  @media (hover: hover) {
+    .matrix-img:hover .matrix-img-original {
+      clip-path: inset(0);
+    }
+  }
+
   .site-header {
     position: fixed;
     inset: 0 0 auto;
@@ -318,6 +387,10 @@ p {
 
   .cursor {
     animation: blink 1.1s step-end infinite;
+  }
+
+  .matrix-img-original {
+    transition: clip-path 0.45s cubic-bezier(0.3, 0, 0.2, 1);
   }
 
   .site-menu:popover-open {

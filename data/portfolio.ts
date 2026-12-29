@@ -51,7 +51,10 @@ export type Project = {
   /** Sem repo = projeto privado: o card mostra o aviso no lugar do link. */
   repo?: string;
   stack: string[];
-  image?: { src: string; width: number; height: number };
+  /** Página do projeto no LinkedIn, quando existe. */
+  linkedin?: string;
+  /** bright = tela de fundo claro (ver MatrixImage). */
+  image?: { src: string; width: number; height: number; bright?: boolean };
 };
 
 /** Ordem = destaque. O primeiro abre a seção em tamanho grande. */
@@ -61,7 +64,7 @@ export const projects: Project[] = [
     title: "Eletromidia Workspace",
     repo: "BielmFranco/EletroMidia-WorkSpace-IA",
     stack: ["Python", "FastAPI", "Svelte 5", "SQLite", "SQLAlchemy", "llama.cpp", "GitHub Actions"],
-    image: { src: "/projects/eletromidia-workspace.webp", width: 1600, height: 900 },
+    image: { src: "/projects/eletromidia-workspace-capa.webp", width: 1280, height: 720, bright: true },
   },
   {
     id: "bi-dashboard-agent",
@@ -74,8 +77,9 @@ export const projects: Project[] = [
     id: "creative-aix",
     title: "Creative AIx",
     repo: "Creative0AIx/CreativeAIx",
+    linkedin: "https://www.linkedin.com/company/creative-aix/posts/",
     stack: ["Python", "PySide6", "React", "Ollama", "MCP"],
-    image: { src: "/projects/creative-aix.webp", width: 1200, height: 675 },
+    image: { src: "/projects/creative-aix-criador.webp", width: 1600, height: 832 },
   },
   {
     // Cliente anônimo: não citar nome, corretora, domínio, números nem usar telas reais.

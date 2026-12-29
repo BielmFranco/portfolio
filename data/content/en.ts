@@ -27,6 +27,7 @@ export const en: Content = {
     recent: "New",
     credentialId: "Credential",
     viewCode: "View code",
+    repository: "Repository",
     privateCode: "Private code, under client confidentiality",
     relatedProject: "See the project",
     verifyOnLinkedin: "Check certificates on LinkedIn",
@@ -50,7 +51,7 @@ export const en: Content = {
     skills: { title: "Skills", cmd: "ls -la ./skills/" },
     certifications: { title: "Credentials", cmd: "ls ./credentials --by=issuer" },
     journey: { title: "Timeline", cmd: "git log --oneline ./career" },
-    contact: { title: "Establish link", cmd: "./open_channel --secure" },
+    contact: { title: "Contacts", cmd: "cat ./contacts.txt" },
   },
   about: {
     photoAlt: "Side profile of Gabriel Moraes Franco wearing glasses and a black T-shirt",
@@ -72,7 +73,7 @@ export const en: Content = {
       period: "Nov 2026 - now",
       location: "Self-employed",
       description:
-        "Artificial intelligence research and development on Creative AIx, a Windows assistant that turns natural-language requests into planned, verified actions.",
+        "Artificial intelligence research and development on Creative AIx, a project I run in partnership with my brother: a Windows assistant that turns natural-language requests into planned, verified actions.",
       tags: ["Artificial intelligence", "Scientific research", "Agents"],
     },
     eletromidia: {
@@ -110,7 +111,7 @@ export const en: Content = {
         "Imports .xlsx and .csv without duplicating or overwriting edits made in the app.",
         "611 automated tests in CI: 525 for the backend and 86 for the frontend.",
       ],
-      imageAlt: "Eletromidia Workspace Kanban board with fictional building cards in four columns",
+      imageAlt: "Eletromidia Workspace cover on notebook paper, showing the Kanban board with fictional buildings",
     },
     "bi-dashboard-agent": {
       role: "Author",
@@ -119,10 +120,10 @@ export const en: Content = {
       imageAlt: "BI Dashboard Agent dashboard with KPI cards and bar charts",
     },
     "creative-aix": {
-      role: "Contributor and researcher",
+      role: "My own project, in partnership with my brother",
       description:
-        "Windows assistant that plans and runs tasks on the desktop, in the browser and in files. It uses a local model by default and checks each plan against rules in code before acting.",
-      imageAlt: "Creative AIx banner: a green field under a blue sky with the phrase You are the creator, in Portuguese",
+        "Scientific research and development in AI. The project is a Windows assistant that plans and runs tasks on the desktop, in the browser and in files. It uses a local model by default and checks each plan against rules in code before acting.",
+      imageAlt: "Person seen from behind in a field at night, facing three screens in the sky and the phrase You are the creator, in Portuguese",
     },
     "investment-portal": {
       title: "Investment Portal",
@@ -190,8 +191,6 @@ export const en: Content = {
     },
   ],
   contact: {
-    heading: "Let's talk",
-    description: "Get in touch to talk about AI, automation and development.",
     email: "Email",
   },
   footer: "End of transmission",

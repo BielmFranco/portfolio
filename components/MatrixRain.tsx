@@ -8,10 +8,10 @@ const CELL = 16;
 const FRAME_MS = 60;
 
 /**
- * Chuva de caracteres do hero. Só anima com o hero na tela e a aba visível;
+ * Chuva de caracteres do hero e das imagens. Só anima com o canvas na tela e a aba visível;
  * com movimento reduzido, desenha um quadro parado.
  */
-export default function MatrixRain() {
+export default function MatrixRain({ className = "matrix-rain" }: { className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -89,5 +89,5 @@ export default function MatrixRain() {
     };
   }, []);
 
-  return <canvas ref={ref} aria-hidden className="matrix-rain" />;
+  return <canvas ref={ref} aria-hidden className={className} />;
 }

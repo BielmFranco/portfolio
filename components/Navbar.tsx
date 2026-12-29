@@ -48,7 +48,7 @@ export default function Navbar({ lang, links, labels }: Props) {
             {links.map(({ id, number, label }) => (
               <li key={id}>
                 <a href={`#${id}`} aria-current={active === id ? "true" : undefined} className="nav-link">
-                  <span aria-hidden className="hidden opacity-60 xl:inline">
+                  <span aria-hidden className="hidden xl:inline">
                     {number}/
                   </span>
                   {label}

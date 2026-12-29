@@ -13,7 +13,7 @@ export const es: Content = {
     skills: "Skills",
     certifications: "Cursos",
     journey: "Trayectoria",
-    contact: "Contacto",
+    contact: "Contactos",
   },
   ui: {
     skipToContent: "Saltar al contenido",
@@ -27,6 +27,7 @@ export const es: Content = {
     recent: "Nuevo",
     credentialId: "Credencial",
     viewCode: "Ver código",
+    repository: "Repositorio",
     privateCode: "Código privado, bajo confidencialidad del cliente",
     relatedProject: "Ver el proyecto",
     verifyOnLinkedin: "Consultar certificados en LinkedIn",
@@ -50,7 +51,7 @@ export const es: Content = {
     skills: { title: "Skills", cmd: "ls -la ./skills/" },
     certifications: { title: "Certificaciones", cmd: "ls ./credenciales --por=institucion" },
     journey: { title: "Línea de tiempo", cmd: "git log --oneline ./carrera" },
-    contact: { title: "Establecer enlace", cmd: "./abrir_canal --seguro" },
+    contact: { title: "Contactos", cmd: "cat ./contactos.txt" },
   },
   about: {
     photoAlt: "Gabriel Moraes Franco de perfil, con gafas y camiseta negra",
@@ -72,7 +73,7 @@ export const es: Content = {
       period: "Nov 2026 - hoy",
       location: "Autónomo",
       description:
-        "Investigación y desarrollo en inteligencia artificial en Creative AIx, un asistente para Windows que convierte pedidos en lenguaje natural en acciones planificadas y verificadas.",
+        "Investigación y desarrollo en inteligencia artificial en Creative AIx, proyecto que llevo con mi hermano: un asistente para Windows que convierte pedidos en lenguaje natural en acciones planificadas y verificadas.",
       tags: ["Inteligencia artificial", "Investigación científica", "Agentes"],
     },
     eletromidia: {
@@ -110,7 +111,7 @@ export const es: Content = {
         "Importa .xlsx y .csv sin duplicar ni borrar lo editado en la aplicación.",
         "611 pruebas automatizadas en CI: 525 en el backend y 86 en el frontend.",
       ],
-      imageAlt: "Tablero Kanban de Eletromidia Workspace con tarjetas de obras ficticias en cuatro columnas",
+      imageAlt: "Portada de Eletromidia Workspace en hoja de cuaderno, con el tablero Kanban y obras ficticias",
     },
     "bi-dashboard-agent": {
       role: "Autor",
@@ -119,10 +120,10 @@ export const es: Content = {
       imageAlt: "Dashboard de BI Dashboard Agent con tarjetas de KPI y gráficos de barras",
     },
     "creative-aix": {
-      role: "Colaborador e investigador",
+      role: "Proyecto propio, en colaboración con mi hermano",
       description:
-        "Asistente para Windows que planifica y ejecuta tareas en el escritorio, el navegador y los archivos. Usa un modelo local por defecto y valida cada plan con reglas en código antes de actuar.",
-      imageAlt: "Banner de Creative AIx: campo verde bajo un cielo azul con la frase Tú eres el creador, en portugués",
+        "Investigación científica y desarrollo en IA. El proyecto es un asistente para Windows que planifica y ejecuta tareas en el escritorio, el navegador y los archivos. Usa un modelo local por defecto y valida cada plan con reglas en código antes de actuar.",
+      imageAlt: "Persona de espaldas en un campo de noche, frente a tres pantallas en el cielo y la frase Tú eres el creador, en portugués",
     },
     "investment-portal": {
       title: "Portal de Inversiones",
@@ -190,8 +191,6 @@ export const es: Content = {
     },
   ],
   contact: {
-    heading: "Hablemos",
-    description: "Escríbeme para hablar sobre IA, automatización y desarrollo.",
     email: "Correo",
   },
   footer: "Fin de la transmisión",

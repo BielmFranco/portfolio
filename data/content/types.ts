@@ -24,6 +24,7 @@ export type Content = {
     recent: string;
     credentialId: string;
     viewCode: string;
+    repository: string;
     privateCode: string;
     relatedProject: string;
     verifyOnLinkedin: string;
@@ -56,6 +57,6 @@ export type Content = {
   >;
   skillGroups: Record<SkillGroupId, { title: string; evidence: string }>;
   journey: { year: string; items: { date: string; title: string; description: string }[] }[];
-  contact: { heading: string; description: string; email: string };
+  contact: { email: string };
   footer: string;
 };

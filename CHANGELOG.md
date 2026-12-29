@@ -3,6 +3,16 @@
 All notable changes to this project are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.2.0] — 2026-12
+
+### Added
+- Matrix treatment for every image: theme duotone, character rain and scanlines, with the original colours on hover.
+- LinkedIn page link on Creative AIx.
+
+### Changed
+- New covers for Eletromidia Workspace and Creative AIx.
+- Contact section reduced to e-mail, GitHub and LinkedIn.
+
 ## [2.1.0] — 2026-12
 
 ### Added
