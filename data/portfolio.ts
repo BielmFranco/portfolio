@@ -63,7 +63,7 @@ export const projects: Project[] = [
     title: "Eletromidia Workspace",
     repo: "BielmFranco/EletroMidia-WorkSpace-IA",
     stack: ["Python", "FastAPI", "Svelte 5", "SQLite", "SQLAlchemy", "llama.cpp", "GitHub Actions"],
-    image: { src: "/projects/eletromidia-workspace-capa.webp", width: 1280, height: 720 },
+    image: { src: "/projects/eletromidia-workspace-4k.webp", width: 3840, height: 2160 },
   },
   {
     id: "bi-dashboard-agent",

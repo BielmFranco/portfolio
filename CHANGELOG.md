@@ -3,6 +3,12 @@
 All notable changes to this project are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.2.2] — 2026-12
+
+### Changed
+- Eletromidia Workspace cover rendered again from its source at 3840x2160 and served with lighter compression.
+- Scanlines moved behind the content, so they no longer tint images.
+
 ## [2.2.1] — 2026-12
 
 ### Removed

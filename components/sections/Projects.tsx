@@ -15,7 +15,9 @@ export default function Projects({ t }: { t: Content }) {
     <Section id="projects" t={t}>
       <div className="grid gap-5">
         <article id={`project-${featured.id}`} className="reveal hud scroll-mt-20">
-          <Cover project={featured} t={t} sizes="(min-width: 1152px) 1152px, 100vw" featured />
+          {/* Pede quase o dobro da largura exibida (1152px): o WebP guarda a cor em meia
+              resolução, e a sobra deixa o texto colorido nítido também em telas comuns. */}
+          <Cover project={featured} t={t} sizes="(min-width: 1024px) 2048px, 100vw" featured />
           <div className="grid gap-x-12 p-6 lg:grid-cols-2 lg:p-8">
             <div className="flex flex-col">
               <Body project={featured} t={t} featured splitHighlights />
@@ -70,6 +72,7 @@ function Cover({ project, t, sizes, featured }: PartProps & { sizes: string }) {
         {...project.image}
         alt={t.projects[project.id].imageAlt ?? ""}
         sizes={sizes}
+        quality={featured ? 90 : 75}
         className={`aspect-video w-full object-cover ${featured ? "lg:aspect-[2/1]" : ""}`}
       />
     </div>

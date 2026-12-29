@@ -87,6 +87,9 @@ const nextConfig: NextConfig = {
     globalNotFound: true,
   },
 
+  // 90 para a capa em destaque, que tem muito texto; 75 para o resto.
+  images: { qualities: [75, 90] },
+
   // Português na raiz, sem URL duplicada em /pt.
   async rewrites() {
     return [{ source: "/", destination: "/pt" }];

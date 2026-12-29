@@ -1,6 +1,6 @@
 {
   "name": "gabriel-portfolio",
-  "version": "2.2.1",
+  "version": "2.2.2",
   "private": true,
   "description": "Portfólio de Gabriel Moraes Franco: Next.js 16, TypeScript e Tailwind CSS v4, em três idiomas.",
   "keywords": [
