@@ -73,7 +73,7 @@ export const en: Content = {
       period: "Nov 2026 - now",
       location: "Self-employed",
       description:
-        "Artificial intelligence research and development on Creative AIx, a project I run in partnership with my brother: a Windows assistant that turns natural-language requests into planned, verified actions.",
+        "Artificial intelligence research and development on Creative AIx, a project with my brother: a Windows assistant that turns natural-language requests into planned, verified actions.",
       tags: ["Artificial intelligence", "Scientific research", "Agents"],
     },
     eletromidia: {
@@ -120,7 +120,7 @@ export const en: Content = {
       imageAlt: "BI Dashboard Agent dashboard with KPI cards and bar charts",
     },
     "creative-aix": {
-      role: "My own project, in partnership with my brother",
+      role: "Researcher and developer · project with my brother",
       description:
         "Scientific research and development in AI. The project is a Windows assistant that plans and runs tasks on the desktop, in the browser and in files. It uses a local model by default and checks each plan against rules in code before acting.",
       imageAlt: "Person seen from behind in a field at night, facing three screens in the sky and the phrase You are the creator, in Portuguese",

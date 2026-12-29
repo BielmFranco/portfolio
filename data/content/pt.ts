@@ -73,7 +73,7 @@ export const pt: Content = {
       period: "Nov 2026 - hoje",
       location: "Autônomo",
       description:
-        "Pesquisa e desenvolvimento em inteligência artificial no Creative AIx, projeto que toco em parceria com meu irmão: um assistente para Windows que transforma pedidos em linguagem natural em ações planejadas e verificadas.",
+        "Pesquisa e desenvolvimento em inteligência artificial no Creative AIx, projeto com meu irmão: um assistente para Windows que transforma pedidos em linguagem natural em ações planejadas e verificadas.",
       tags: ["Inteligência artificial", "Pesquisa científica", "Agentes"],
     },
     eletromidia: {
@@ -120,7 +120,7 @@ export const pt: Content = {
       imageAlt: "Dashboard do BI Dashboard Agent com cartões de KPI e gráficos de barras",
     },
     "creative-aix": {
-      role: "Projeto próprio, em parceria com meu irmão",
+      role: "Pesquisador e desenvolvedor · projeto com meu irmão",
       description:
         "Pesquisa científica e desenvolvimento em IA. O projeto é um assistente para Windows que planeja e executa tarefas no computador, no navegador e em arquivos. Usa um modelo local por padrão e valida cada plano com regras em código antes de agir.",
       imageAlt: "Pessoa de costas em um campo à noite, diante de três telas no céu e da frase Você é o criador",
