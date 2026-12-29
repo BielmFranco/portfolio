@@ -1,5 +1,5 @@
+import Image from "next/image";
 import ExternalLink from "@/components/ui/ExternalLink";
-import MatrixImage from "@/components/ui/MatrixImage";
 import Section from "@/components/ui/Section";
 import Tags from "@/components/ui/Tags";
 import { projects, type Project } from "@/data/portfolio";
@@ -66,7 +66,7 @@ function Cover({ project, t, sizes, featured }: PartProps & { sizes: string }) {
   if (!project.image) return null;
   return (
     <div className="border-b border-line">
-      <MatrixImage
+      <Image
         {...project.image}
         alt={t.projects[project.id].imageAlt ?? ""}
         sizes={sizes}

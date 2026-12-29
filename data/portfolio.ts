@@ -53,8 +53,7 @@ export type Project = {
   stack: string[];
   /** Página do projeto no LinkedIn, quando existe. */
   linkedin?: string;
-  /** bright = tela de fundo claro (ver MatrixImage). */
-  image?: { src: string; width: number; height: number; bright?: boolean };
+  image?: { src: string; width: number; height: number };
 };
 
 /** Ordem = destaque. O primeiro abre a seção em tamanho grande. */
@@ -64,7 +63,7 @@ export const projects: Project[] = [
     title: "Eletromidia Workspace",
     repo: "BielmFranco/EletroMidia-WorkSpace-IA",
     stack: ["Python", "FastAPI", "Svelte 5", "SQLite", "SQLAlchemy", "llama.cpp", "GitHub Actions"],
-    image: { src: "/projects/eletromidia-workspace-capa.webp", width: 1280, height: 720, bright: true },
+    image: { src: "/projects/eletromidia-workspace-capa.webp", width: 1280, height: 720 },
   },
   {
     id: "bi-dashboard-agent",

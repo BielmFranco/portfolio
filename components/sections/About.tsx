@@ -1,4 +1,4 @@
-import MatrixImage from "@/components/ui/MatrixImage";
+import Image from "next/image";
 import Section from "@/components/ui/Section";
 import { person } from "@/data/portfolio";
 import type { Content } from "@/data/content/types";
@@ -10,7 +10,7 @@ export default function About({ t }: { t: Content }) {
     <Section id="about" t={t}>
       <div className="grid items-start gap-10 md:grid-cols-[minmax(0,17rem)_1fr] lg:gap-16">
         <div className="reveal hud max-w-[17rem] p-2">
-          <MatrixImage
+          <Image
             src={person.photo}
             alt={t.about.photoAlt}
             width={460}
