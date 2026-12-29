@@ -7,7 +7,8 @@ import type { Content } from "@/data/content/types";
 
 const [featured, ...others] = projects;
 const withImage = others.filter((project) => project.image);
-const compact = others.filter((project) => !project.image);
+const caseStudies = others.filter((project) => !project.repo);
+const compact = others.filter((project) => !project.image && project.repo);
 
 export default function Projects({ t }: { t: Content }) {
   return (
@@ -30,6 +31,19 @@ export default function Projects({ t }: { t: Content }) {
             </article>
           ))}
         </div>
+
+        {caseStudies.map((project) => (
+          <article
+            key={project.id}
+            id={`project-${project.id}`}
+            className="reveal hud grid scroll-mt-20 gap-x-12 p-6 lg:grid-cols-2 lg:p-8"
+          >
+            <div className="flex flex-col">
+              <Body project={project} t={t} splitHighlights />
+            </div>
+            <Highlights items={t.projects[project.id].highlights} className="max-lg:mt-6 lg:self-center" />
+          </article>
+        ))}
 
         <div className="grid gap-5 md:grid-cols-3">
           {compact.map((project) => (
@@ -59,34 +73,44 @@ function Cover({ project, t, sizes, featured }: PartProps & { sizes: string }) {
   );
 }
 
-function Body({ project, t, featured }: PartProps) {
+function Highlights({ items, className }: { items?: string[]; className: string }) {
+  if (!items) return null;
+  return (
+    <ul className={`grid gap-2 text-sm leading-relaxed text-soft ${className}`}>
+      {items.map((item) => (
+        <li key={item} className="flex gap-2">
+          <span aria-hidden className="font-mono text-accent">
+            +
+          </span>
+          {item}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Body({ project, t, featured, splitHighlights }: PartProps & { splitHighlights?: boolean }) {
   const text = t.projects[project.id];
+  const title = text.title ?? project.title;
   return (
     <>
       <p className="font-mono text-xs text-muted">{text.role}</p>
-      <h3 className={`mt-1 font-mono font-bold ${featured ? "text-2xl" : "text-lg"}`}>{project.title}</h3>
+      <h3 className={`mt-1 font-mono font-bold ${featured ? "text-2xl" : "text-lg"}`}>{title}</h3>
       <p className="mt-3 leading-relaxed text-soft">{text.description}</p>
-      {text.highlights && (
-        <ul className="mt-4 grid gap-2 text-sm leading-relaxed text-soft">
-          {text.highlights.map((highlight) => (
-            <li key={highlight} className="flex gap-2">
-              <span aria-hidden className="font-mono text-accent">
-                +
-              </span>
-              {highlight}
-            </li>
-          ))}
-        </ul>
-      )}
+      {!splitHighlights && <Highlights items={text.highlights} className="mt-4" />}
       <div className="mt-auto pt-6">
         <Tags items={project.stack} />
-        <ExternalLink
-          href={`https://github.com/${project.repo}`}
-          newTabLabel={`${project.title}, ${t.ui.newTab}`}
-          className="link mt-4"
-        >
-          {t.ui.viewCode}
-        </ExternalLink>
+        {project.repo ? (
+          <ExternalLink
+            href={`https://github.com/${project.repo}`}
+            newTabLabel={`${title}, ${t.ui.newTab}`}
+            className="link mt-4"
+          >
+            {t.ui.viewCode}
+          </ExternalLink>
+        ) : (
+          <p className="mt-4 font-mono text-xs text-muted">{t.ui.privateCode}</p>
+        )}
       </div>
     </>
   );

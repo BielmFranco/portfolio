@@ -24,6 +24,7 @@ export type Content = {
     recent: string;
     credentialId: string;
     viewCode: string;
+    privateCode: string;
     relatedProject: string;
     verifyOnLinkedin: string;
     sourceCode: string;
@@ -50,7 +51,8 @@ export type Content = {
   >;
   projects: Record<
     ProjectId,
-    { role: string; description: string; highlights?: string[]; imageAlt?: string }
+    /** title só quando o nome do projeto muda com o idioma. */
+    { title?: string; role: string; description: string; highlights?: string[]; imageAlt?: string }
   >;
   skillGroups: Record<SkillGroupId, { title: string; evidence: string }>;
   journey: { year: string; items: { date: string; title: string; description: string }[] }[];

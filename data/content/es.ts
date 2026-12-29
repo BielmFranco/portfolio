@@ -27,6 +27,7 @@ export const es: Content = {
     recent: "Nuevo",
     credentialId: "Credencial",
     viewCode: "Ver código",
+    privateCode: "Código privado, bajo confidencialidad del cliente",
     relatedProject: "Ver el proyecto",
     verifyOnLinkedin: "Consultar certificados en LinkedIn",
     sourceCode: "Código de este sitio",
@@ -122,6 +123,18 @@ export const es: Content = {
       description:
         "Asistente para Windows que planifica y ejecuta tareas en el escritorio, el navegador y los archivos. Usa un modelo local por defecto y valida cada plan con reglas en código antes de actuar.",
       imageAlt: "Banner de Creative AIx: campo verde bajo un cielo azul con la frase Tú eres el creador, en portugués",
+    },
+    "investment-portal": {
+      title: "Portal de Inversiones",
+      role: "En dupla · cliente privado",
+      description:
+        "Plataforma web donde los clientes de una gestora de inversiones siguen su propia cuenta: saldo, rentabilidad, operaciones e informes. El gestor ve todas las cuentas en un solo panel.",
+      highlights: [
+        "La integración con el bróker es de solo lectura. El sistema no envía órdenes.",
+        "Todo valor financiero se calcula en el backend con precisión decimal; la interfaz solo da formato.",
+        "Un cliente nunca ve la cuenta de otro: la API autoriza cada consulta y la base de datos aplica una segunda barrera.",
+        "Más de 150 pruebas automatizadas, que cubren las reglas de acceso y de cálculo.",
+      ],
     },
     aiworkbench: {
       role: "En dupla",

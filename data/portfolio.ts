@@ -40,6 +40,7 @@ export type ProjectId =
   | "eletromidia-workspace"
   | "bi-dashboard-agent"
   | "creative-aix"
+  | "investment-portal"
   | "aiworkbench"
   | "cloudops-copilot"
   | "ecocity";
@@ -47,7 +48,8 @@ export type ProjectId =
 export type Project = {
   id: ProjectId;
   title: string;
-  repo: string;
+  /** Sem repo = projeto privado: o card mostra o aviso no lugar do link. */
+  repo?: string;
   stack: string[];
   image?: { src: string; width: number; height: number };
 };
@@ -74,6 +76,12 @@ export const projects: Project[] = [
     repo: "Creative0AIx/CreativeAIx",
     stack: ["Python", "PySide6", "React", "Ollama", "MCP"],
     image: { src: "/projects/creative-aix.webp", width: 1200, height: 675 },
+  },
+  {
+    // Cliente anônimo: não citar nome, corretora, domínio, números nem usar telas reais.
+    id: "investment-portal",
+    title: "Portal de Investimentos",
+    stack: ["Next.js", "TypeScript", "Python", "FastAPI", "PostgreSQL", "Supabase", "GitHub Actions"],
   },
   {
     id: "aiworkbench",

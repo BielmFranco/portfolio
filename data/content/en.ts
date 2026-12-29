@@ -27,6 +27,7 @@ export const en: Content = {
     recent: "New",
     credentialId: "Credential",
     viewCode: "View code",
+    privateCode: "Private code, under client confidentiality",
     relatedProject: "See the project",
     verifyOnLinkedin: "Check certificates on LinkedIn",
     sourceCode: "This site's code",
@@ -122,6 +123,18 @@ export const en: Content = {
       description:
         "Windows assistant that plans and runs tasks on the desktop, in the browser and in files. It uses a local model by default and checks each plan against rules in code before acting.",
       imageAlt: "Creative AIx banner: a green field under a blue sky with the phrase You are the creator, in Portuguese",
+    },
+    "investment-portal": {
+      title: "Investment Portal",
+      role: "Two-person team · private client",
+      description:
+        "Web platform where the clients of an investment manager follow their own account: balance, returns, trades and reports. The manager sees every account in a single dashboard.",
+      highlights: [
+        "The broker integration is read-only. The system never sends orders.",
+        "Every financial figure is computed in the backend with decimal precision; the interface only formats it.",
+        "A client never sees another client's account: the API authorizes each query and the database adds a second barrier.",
+        "More than 150 automated tests, covering access and calculation rules.",
+      ],
     },
     aiworkbench: {
       role: "Built as a pair",

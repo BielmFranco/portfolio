@@ -3,6 +3,11 @@
 All notable changes to this project are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.0] — 2026-12
+
+### Added
+- Investment portal case study: a private project described without client name, data or link.
+
 ## [2.0.0] — 2026-12
 
 ### Added
