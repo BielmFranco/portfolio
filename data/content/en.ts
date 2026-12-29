@@ -191,7 +191,7 @@ export const en: Content = {
   ],
   contact: {
     heading: "Let's talk",
-    description: "Open to opportunities, collaborations and conversations about AI, automation and development.",
+    description: "Get in touch to talk about AI, automation and development.",
     email: "Email",
   },
   footer: "End of transmission",

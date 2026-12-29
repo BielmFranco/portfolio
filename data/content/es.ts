@@ -191,7 +191,7 @@ export const es: Content = {
   ],
   contact: {
     heading: "Hablemos",
-    description: "Abierto a oportunidades, colaboraciones y conversaciones sobre IA, automatización y desarrollo.",
+    description: "Escríbeme para hablar sobre IA, automatización y desarrollo.",
     email: "Correo",
   },
   footer: "Fin de la transmisión",
