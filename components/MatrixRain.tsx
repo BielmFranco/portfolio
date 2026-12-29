@@ -1,93 +1,93 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { useTheme } from "@/lib/theme";
+import { subscribeTheme } from "@/lib/theme";
 
-export default function MatrixRain({ opacity = 0.35 }: { opacity?: number }) {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const { theme } = useTheme();
+const CHARS = "01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホ";
+const CELL = 16;
+const FRAME_MS = 60;
+
+/**
+ * Chuva de caracteres do hero. Só anima com o hero na tela e a aba visível;
+ * com movimento reduzido, desenha um quadro parado.
+ */
+export default function MatrixRain() {
+  const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
+    const canvas = ref.current;
+    const ctx = canvas?.getContext("2d");
+    if (!canvas || !ctx) return;
 
-    let animationId = 0;
-
-    const resize = () => {
-      const parent = canvas.parentElement;
-      if (!parent) return;
-      canvas.width = parent.offsetWidth;
-      canvas.height = parent.offsetHeight;
-    };
-
-    resize();
-    window.addEventListener("resize", resize);
-
-    const chars = "01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホ╳▌▍▎▏░▒▓◤◢◣◥";
-    const fontSize = 14;
-    let columns = Math.floor(canvas.width / fontSize);
-    let drops: number[] = Array(columns).fill(1);
-
-    const isLight = theme === "light";
-    const bgFade = isLight ? "rgba(244, 247, 251, 0.10)" : "rgba(5, 8, 7, 0.08)";
-    const rainColor = isLight ? "0, 102, 255" : "0, 255, 65";
-    const leadColor = isLight ? "#0a1929" : "#d4ffd4";
-    const glowColor = isLight ? "#0066ff" : "#00ff41";
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let width = 0;
+    let height = 0;
+    let drops: number[] = [];
+    let colors = { fade: "", rain: "", lead: "" };
+    let onScreen = true;
+    let frame = 0;
+    let last = 0;
 
     const draw = () => {
-      ctx.fillStyle = bgFade;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      ctx.font = `${fontSize}px JetBrains Mono, monospace`;
-
-      for (let i = 0; i < drops.length; i++) {
-        const text = chars[Math.floor(Math.random() * chars.length)];
-        const y = drops[i] * fontSize;
-
-        if (Math.random() > 0.975) {
-          ctx.fillStyle = leadColor;
-          ctx.shadowColor = glowColor;
-          ctx.shadowBlur = isLight ? 4 : 8;
-        } else {
-          ctx.fillStyle = `rgba(${rainColor}, ${0.4 + Math.random() * 0.5})`;
-          ctx.shadowBlur = 0;
-        }
-
-        ctx.fillText(text, i * fontSize, y);
-
-        if (y > canvas.height && Math.random() > 0.975) {
-          drops[i] = 0;
-        }
-        drops[i]++;
-      }
-
-      ctx.shadowBlur = 0;
-      animationId = requestAnimationFrame(draw);
+      ctx.fillStyle = colors.fade;
+      ctx.fillRect(0, 0, width, height);
+      drops.forEach((row, col) => {
+        ctx.fillStyle = Math.random() > 0.97 ? colors.lead : colors.rain;
+        ctx.fillText(CHARS[Math.floor(Math.random() * CHARS.length)], col * CELL, row * CELL);
+        drops[col] = row * CELL > height && Math.random() > 0.96 ? 0 : row + 1;
+      });
     };
 
-    const onResize = () => {
-      resize();
-      columns = Math.floor(canvas.width / fontSize);
-      drops = Array(columns).fill(1);
+    const reset = () => {
+      const css = getComputedStyle(canvas);
+      colors = {
+        fade: css.getPropertyValue("--rain-fade"),
+        rain: css.getPropertyValue("--accent"),
+        lead: css.getPropertyValue("--foreground"),
+      };
+      const dpr = Math.min(devicePixelRatio, 2);
+      width = canvas.clientWidth;
+      height = canvas.clientHeight;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.scale(dpr, dpr);
+      ctx.font = `14px ${css.fontFamily}`;
+      const rows = Math.ceil(height / CELL);
+      drops = Array.from({ length: Math.ceil(width / CELL) }, () => Math.floor(Math.random() * rows));
+      // Já começa com rastro, em vez de uma tela vazia enchendo aos poucos.
+      for (let i = 0; i < 40; i++) draw();
     };
-    window.addEventListener("resize", onResize);
 
-    draw();
+    const loop = (now: number) => {
+      frame = requestAnimationFrame(loop);
+      if (now - last < FRAME_MS) return;
+      last = now;
+      draw();
+    };
+
+    const sync = () => {
+      cancelAnimationFrame(frame);
+      if (!still && onScreen && !document.hidden) frame = requestAnimationFrame(loop);
+    };
+
+    const resize = new ResizeObserver(reset);
+    resize.observe(canvas);
+    const visible = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      sync();
+    });
+    visible.observe(canvas);
+    const unsubscribeTheme = subscribeTheme(reset);
+    document.addEventListener("visibilitychange", sync);
 
     return () => {
-      cancelAnimationFrame(animationId);
-      window.removeEventListener("resize", resize);
-      window.removeEventListener("resize", onResize);
+      cancelAnimationFrame(frame);
+      resize.disconnect();
+      visible.disconnect();
+      unsubscribeTheme();
+      document.removeEventListener("visibilitychange", sync);
     };
-  }, [theme]);
+  }, []);
 
-  return (
-    <canvas
-      ref={canvasRef}
-      className="matrix-bg"
-      style={{ opacity }}
-    />
-  );
+  return <canvas ref={ref} aria-hidden className="matrix-rain" />;
 }

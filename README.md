@@ -2,7 +2,7 @@
 
 # ⚡ Gabriel Moraes Franco · Portfolio
 
-**Cyber-intelligence portfolio built for AI Engineers.**
+**Operations Analyst & Developer · AI Research @ Creative AIx**
 
 [![Live](https://img.shields.io/badge/LIVE-portfolio--orpin--ten--16.vercel.app-00FF41?style=for-the-badge&logo=vercel&labelColor=0A0A0F)](https://portfolio-orpin-ten-16.vercel.app)
 [![Deploy](https://img.shields.io/badge/DEPLOY-auto-00FF41?style=for-the-badge&logo=vercel&labelColor=0A0A0F)](https://vercel.com)
@@ -15,7 +15,6 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.x-0A0A0F?style=flat-square&logo=typescript&logoColor=00FF41)
 ![Tailwind](https://img.shields.io/badge/Tailwind-v4-0A0A0F?style=flat-square&logo=tailwindcss&logoColor=00FF41)
 ![React](https://img.shields.io/badge/React-19-0A0A0F?style=flat-square&logo=react&logoColor=00FF41)
-![Framer Motion](https://img.shields.io/badge/Framer_Motion-12-0A0A0F?style=flat-square&logo=framer&logoColor=00FF41)
 
 </div>
 
@@ -23,142 +22,70 @@
 
 ## ✦ Overview
 
-Portfolio pessoal com estética **cyber-intelligence** (Matrix rain, CRT scanlines, glow neon, terminal prompts). Suporte a **3 idiomas** (PT-BR · EN · ES), **tema dark/light** (matrix green ↔ tech blue), animações scroll-triggered e hardening completo de segurança (CSP, COOP/CORP, CodeQL, Dependabot).
+Portfólio pessoal com linguagem de terminal: chuva de caracteres, molduras de HUD e prompts. Tem **3 idiomas**, cada um com a própria URL (`/`, `/en`, `/es`), e **tema escuro e claro**.
 
 **Live:** [portfolio-orpin-ten-16.vercel.app](https://portfolio-orpin-ten-16.vercel.app)
 
 ---
 
-## ✦ Features
+## ✦ Como funciona
 
-| Categoria | Detalhe |
+| Tema | Decisão |
 |---|---|
-| 🎨 **Design** | Cyber-intelligence — Matrix rain canvas, CRT scanlines, HUD corner brackets, glow neon, terminal prompts |
-| 🌓 **Themes** | Dark (matrix `#00ff41`) e Light (tech blue `#0066ff`) com toggle pill animado + anti-FOUC inline script |
-| 🌐 **i18n** | 3 idiomas (PT-BR default · EN · ES) via React Context + localStorage persist |
-| ⚡ **Performance** | 100% static prerender (SSG) · font subsetting · Turbopack build · CDN edge |
-| 🔒 **Security** | CSP sem `unsafe-eval` · COOP/COOP same-origin · X-Frame-Options DENY · HSTS preload · CodeQL + Dependabot weekly |
-| ♿ **A11y** | Contraste WCAG AAA · `<html lang>` dinâmico · `prefers-reduced-motion` respeitado · focus visible |
-| 📱 **Responsive** | Mobile-first · breakpoints Tailwind · animações otimizadas GPU |
-| 🔍 **SEO** | Metadata API · Open Graph · Twitter Cards · robots.txt · sitemap.xml |
+| **Renderização** | Uma página estática por idioma. As seções são Server Components; só menu, tema, chuva e título usam JavaScript no navegador |
+| **Animação** | CSS ligado à rolagem (`animation-timeline`) e View Transitions, sem biblioteca. Sem suporte no navegador, o conteúdo aparece direto |
+| **Acessibilidade** | Respeita `prefers-reduced-motion`, navegação por teclado, link para pular ao conteúdo e contraste verificado com axe-core |
+| **SEO** | `hreflang`, canonical, sitemap por idioma, dados estruturados (`Person`) e imagem de compartilhamento gerada no build |
+| **Segurança** | CSP sem `unsafe-eval`, COOP/CORP `same-origin`, HSTS, CodeQL, Dependabot e `npm audit` no CI |
 
----
-
-## ✦ Tech Stack
-
-| Camada | Tecnologia | Versão |
-|---|---|---|
-| Framework | [Next.js](https://nextjs.org/) (App Router + Turbopack) | 16.2.6 |
-| Runtime | [React](https://react.dev/) | 19.2.4 |
-| Linguagem | [TypeScript](https://www.typescriptlang.org/) (strict) | 5.x |
-| Estilo | [TailwindCSS](https://tailwindcss.com/) v4 (Lightning CSS) | 4.x |
-| Animação | [Framer Motion](https://motion.dev/) | 12.40 |
-| Ícones | [Lucide React](https://lucide.dev/) + SVG custom | 1.17 |
-| Deploy | [Vercel](https://vercel.com) Edge Network | — |
+Stack: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4 e Lucide. Deploy na Vercel a cada push na `main`.
 
 ---
 
 ## ✦ Estrutura
 
 ```
-portfolio/
-├── app/                              # App Router (Next 16)
-│   ├── layout.tsx                    # Root layout + SEO + providers
-│   ├── page.tsx                      # Composição das seções
-│   ├── globals.css                   # Design tokens + tema
-│   ├── robots.ts                     # MetadataRoute.Robots
-│   └── sitemap.ts                    # MetadataRoute.Sitemap
-├── components/
-│   ├── icons/SocialIcons.tsx         # GitHub + LinkedIn SVG inline
-│   ├── Navbar.tsx                    # Fixed nav · scroll spy · mobile menu
-│   ├── Hero.tsx                      # Apresentação + Matrix rain
-│   ├── MatrixRain.tsx                # Canvas 60fps · theme-aware
-│   ├── About.tsx                     # Avatar HUD + bio + facts
-│   ├── Skills.tsx                    # Stack grid com emojis
-│   ├── Projects.tsx                  # Cards MSN_XXX · badge VERIFIED
-│   ├── Certifications.tsx            # Agrupado por instituição
-│   ├── Experience.tsx                # Cards · badge LIVE
-│   ├── Achievements.tsx              # Timeline vertical
-│   ├── Contact.tsx                   # Canais CH_01/02/03
-│   ├── Footer.tsx                    # Transmission end
-│   ├── BackToTop.tsx                 # FAB flutuante
-│   ├── ThemeToggle.tsx               # Pill dark/light · spring animation
-│   ├── LanguageSwitcher.tsx          # Dropdown PT/EN/ES
-│   └── SectionWrapper.tsx            # Layout reutilizável [XX]
-├── data/portfolio.ts                 # Source of truth (dados estruturais)
-├── lib/
-│   ├── i18n.tsx                      # LanguageProvider + useT()
-│   └── theme.tsx                     # ThemeProvider + useTheme()
-├── public/
-│   ├── favicon.ico
-│   └── .well-known/security.txt      # RFC 9116
-├── .github/
-│   ├── CODEOWNERS
-│   ├── dependabot.yml                # Weekly npm scan
-│   ├── ISSUE_TEMPLATE/               # Bug + Feature
-│   ├── PULL_REQUEST_TEMPLATE.md
-│   └── workflows/
-│       ├── codeql.yml                # Static analysis
-│       └── security-audit.yml        # npm audit CI
-├── next.config.ts                    # Security headers (9x)
-├── SECURITY.md                       # Vulnerability disclosure policy
-├── LICENSE                           # MIT
-└── CHANGELOG.md                      # Version history
+app/
+  [lang]/            layout raiz, página e imagem de compartilhamento por idioma
+  global-not-found   página 404
+  globals.css        tokens de cor dos dois temas, componentes e animações
+components/
+  sections/          uma seção da página por arquivo
+  ui/                peças reutilizadas (Section, Tags, ExternalLink)
+  Navbar, ThemeToggle, MatrixRain, DecryptText   partes interativas
+data/
+  portfolio.ts       links, stack, certificados e imagens
+  content/           textos em pt, en e es, com o mesmo tipo
+lib/                 idiomas, tema e fontes
+public/              foto e imagens dos projetos
 ```
 
 ---
 
 ## ✦ Rodar local
 
-**Pré-requisitos:** Node ≥ 20 · npm
+**Pré-requisitos:** Node ≥ 20.9 e npm.
 
 ```bash
 git clone https://github.com/BielmFranco/portfolio.git
 cd portfolio
 npm install
-npm run dev
+npm run dev          # http://localhost:3000
 ```
 
-Abrir [http://localhost:3000](http://localhost:3000).
-
-**Outros comandos:**
-
 ```bash
-npm run build        # Production build (Turbopack)
-npm run start        # Serve production build
+npm run build        # build de produção
 npm run lint         # ESLint
 npm run typecheck    # tsc --noEmit
 ```
 
 ---
 
-## ✦ Customização
+## ✦ Atualizar o conteúdo
 
-Todo conteúdo (textos, projetos, certificações, experiência, skills) vive centralizado em:
-
-- **[`data/portfolio.ts`](./data/portfolio.ts)** — dados estruturais (URLs, datas, tags, IDs)
-- **[`lib/i18n.tsx`](./lib/i18n.tsx)** — textos traduzidos (PT · EN · ES)
-
-**Cores:** ajuste as CSS variables em [`app/globals.css`](./app/globals.css):
-
-```css
-[data-theme="dark"]  { --accent: #00ff41; /* matrix green */ }
-[data-theme="light"] { --accent: #0066ff; /* tech blue    */ }
-```
-
----
-
-## ✦ Sections
-
-| # | ID | Section |
-|---|---|---|
-| 01 | `#about` | Identidade · avatar HUD + facts + bio |
-| 02 | `#skills` | Arsenal · stack grid |
-| 03 | `#projects` | Missões · cards MSN_XXX |
-| 04 | `#certifications` | Credenciais · agrupadas por instituição |
-| 05 | `#experience` | Deployment · histórico profissional |
-| 06 | `#achievements` | Timeline · marcos cronológicos |
-| 07 | `#contact` | Establish link · canais |
+1. Projeto, experiência ou certificado novo entra em [`data/portfolio.ts`](./data/portfolio.ts).
+2. O texto entra nos três arquivos de [`data/content/`](./data/content). Se faltar um idioma, o `typecheck` falha.
+3. As cores ficam nas variáveis de [`app/globals.css`](./app/globals.css).
 
 ---
 

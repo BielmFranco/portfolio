@@ -1,14 +1,13 @@
 {
   "name": "gabriel-portfolio",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Portfolio pessoal cyber-intelligence · Next.js 16 · TypeScript · Tailwind · Framer Motion · Foco em IA, Azure AI Foundry e Cloud.",
+  "description": "Portfólio de Gabriel Moraes Franco: Next.js 16, TypeScript e Tailwind CSS v4, em três idiomas.",
   "keywords": [
     "portfolio",
     "nextjs",
     "typescript",
     "tailwindcss",
-    "framer-motion",
     "ai",
     "azure-ai",
     "cyber-intelligence",
@@ -41,19 +40,18 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "framer-motion": "^12.40.0",
-    "lucide-react": "^1.17.0",
-    "next": "^16.2.6",
-    "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "lucide-react": "^1.96.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "eslint": "^9",
-    "eslint-config-next": "16.2.6",
+    "eslint-config-next": "^16.5.3",
     "tailwindcss": "^4",
     "typescript": "^5"
   },

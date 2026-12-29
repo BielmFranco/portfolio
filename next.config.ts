@@ -82,6 +82,19 @@ const nextConfig: NextConfig = {
   // Generate Cross-Origin: anonymous for built assets.
   crossOrigin: "anonymous",
 
+  experimental: {
+    // O layout raiz vive em app/[lang], então o 404 precisa de página própria.
+    globalNotFound: true,
+  },
+
+  // Português na raiz, sem URL duplicada em /pt.
+  async rewrites() {
+    return [{ source: "/", destination: "/pt" }];
+  },
+  async redirects() {
+    return [{ source: "/pt", destination: "/", permanent: true }];
+  },
+
   async headers() {
     return [
       {

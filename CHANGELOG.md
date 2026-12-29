@@ -3,6 +3,24 @@
 All notable changes to this project are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.0] — 2026-12
+
+### Added
+- Experiences at Eletromidia and Creative AIx; Atrys Brasil marked as finished.
+- Projects: Eletromidia Workspace, BI Dashboard Agent, Creative AIx and AIWorkbench, with images, links and role in each one.
+- One static URL per language (`/`, `/en`, `/es`) with `hreflang`, structured data and a share image.
+- Real profile photo, custom favicon and 404 page.
+
+### Changed
+- Sections are Server Components; animations moved from Framer Motion to CSS scroll-driven animations and View Transitions.
+- `prefers-reduced-motion` is now respected.
+- Larger text, stronger contrast and keyboard-friendly navigation.
+- Matrix rain pauses when off screen or in a background tab.
+- Next.js 16.5 and React 19.3; all known dependency vulnerabilities fixed.
+
+### Removed
+- `framer-motion`.
+
 ## [1.0.0] — 2026-08
 
 ### Added
